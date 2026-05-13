@@ -1,0 +1,31 @@
+.vs/
+bin/
+obj/
+pack/
+*.exe
+*.dll
+*.user
+*.pack
+
+# Build output
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+
+# NuGet packages
+packages/
+*.nupkg
+
+# Test results
+TestResults/
+
+# Misc
+*.cache
+*.log
+*.tmp
