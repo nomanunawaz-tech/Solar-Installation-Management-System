@@ -48,6 +48,11 @@
             comboBox1 = new ComboBox();
             textBox1 = new TextBox();
             tabPage2 = new TabPage();
+            txtaddress = new TextBox();
+            txtcontact = new TextBox();
+            txtemail = new TextBox();
+            txtLname = new TextBox();
+            txtFname = new TextBox();
             savecustomer = new Button();
             delcustomer = new Button();
             reset = new Button();
@@ -69,11 +74,6 @@
             label5 = new Label();
             label4 = new Label();
             label3 = new Label();
-            txtFname = new TextBox();
-            txtLname = new TextBox();
-            txtemail = new TextBox();
-            txtcontact = new TextBox();
-            txtaddress = new TextBox();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -134,7 +134,7 @@
             tabPage1.Controls.Add(button1);
             tabPage1.Controls.Add(comboBox1);
             tabPage1.Controls.Add(textBox1);
-            tabPage1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            tabPage1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             tabPage1.ForeColor = Color.FromArgb(90, 122, 101);
             tabPage1.Location = new Point(4, 44);
             tabPage1.Name = "tabPage1";
@@ -280,6 +280,7 @@
             tabPage2.Controls.Add(label5);
             tabPage2.Controls.Add(label4);
             tabPage2.Controls.Add(label3);
+            tabPage2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             tabPage2.ForeColor = Color.FromArgb(90, 122, 101);
             tabPage2.Location = new Point(4, 44);
             tabPage2.Name = "tabPage2";
@@ -289,6 +290,41 @@
             tabPage2.Text = "Add/Edit Customer";
             tabPage2.UseVisualStyleBackColor = true;
             tabPage2.Click += tabPage2_Click;
+            // 
+            // txtaddress
+            // 
+            txtaddress.Location = new Point(28, 171);
+            txtaddress.Name = "txtaddress";
+            txtaddress.Size = new Size(1339, 27);
+            txtaddress.TabIndex = 35;
+            // 
+            // txtcontact
+            // 
+            txtcontact.Location = new Point(799, 107);
+            txtcontact.Name = "txtcontact";
+            txtcontact.Size = new Size(568, 27);
+            txtcontact.TabIndex = 34;
+            // 
+            // txtemail
+            // 
+            txtemail.Location = new Point(28, 107);
+            txtemail.Name = "txtemail";
+            txtemail.Size = new Size(568, 27);
+            txtemail.TabIndex = 33;
+            // 
+            // txtLname
+            // 
+            txtLname.Location = new Point(799, 39);
+            txtLname.Name = "txtLname";
+            txtLname.Size = new Size(568, 27);
+            txtLname.TabIndex = 32;
+            // 
+            // txtFname
+            // 
+            txtFname.Location = new Point(29, 39);
+            txtFname.Name = "txtFname";
+            txtFname.Size = new Size(568, 27);
+            txtFname.TabIndex = 31;
             // 
             // savecustomer
             // 
@@ -448,7 +484,7 @@
             label9.AutoSize = true;
             label9.Location = new Point(799, 217);
             label9.Name = "label9";
-            label9.Size = new Size(125, 20);
+            label9.Size = new Size(132, 20);
             label9.TabIndex = 13;
             label9.Text = "Registration Date";
             // 
@@ -457,7 +493,7 @@
             label8.AutoSize = true;
             label8.Location = new Point(29, 217);
             label8.Name = "label8";
-            label8.Size = new Size(34, 20);
+            label8.Size = new Size(36, 20);
             label8.TabIndex = 12;
             label8.Text = "City";
             // 
@@ -466,7 +502,7 @@
             label7.AutoSize = true;
             label7.Location = new Point(29, 148);
             label7.Name = "label7";
-            label7.Size = new Size(105, 20);
+            label7.Size = new Size(112, 20);
             label7.TabIndex = 11;
             label7.Text = "Street Address";
             // 
@@ -475,7 +511,7 @@
             label6.AutoSize = true;
             label6.Location = new Point(799, 84);
             label6.Name = "label6";
-            label6.Size = new Size(108, 20);
+            label6.Size = new Size(115, 20);
             label6.TabIndex = 10;
             label6.Text = "Phone Number";
             // 
@@ -484,7 +520,7 @@
             label5.AutoSize = true;
             label5.Location = new Point(32, 84);
             label5.Name = "label5";
-            label5.Size = new Size(103, 20);
+            label5.Size = new Size(108, 20);
             label5.TabIndex = 9;
             label5.Text = "Email Address";
             // 
@@ -493,7 +529,7 @@
             label4.AutoSize = true;
             label4.Location = new Point(799, 16);
             label4.Name = "label4";
-            label4.Size = new Size(79, 20);
+            label4.Size = new Size(84, 20);
             label4.TabIndex = 8;
             label4.Text = "Last Name";
             label4.Click += label4_Click;
@@ -503,44 +539,9 @@
             label3.AutoSize = true;
             label3.Location = new Point(29, 16);
             label3.Name = "label3";
-            label3.Size = new Size(80, 20);
+            label3.Size = new Size(86, 20);
             label3.TabIndex = 7;
             label3.Text = "First Name";
-            // 
-            // txtFname
-            // 
-            txtFname.Location = new Point(29, 39);
-            txtFname.Name = "txtFname";
-            txtFname.Size = new Size(568, 27);
-            txtFname.TabIndex = 31;
-            // 
-            // txtLname
-            // 
-            txtLname.Location = new Point(799, 39);
-            txtLname.Name = "txtLname";
-            txtLname.Size = new Size(568, 27);
-            txtLname.TabIndex = 32;
-            // 
-            // txtemail
-            // 
-            txtemail.Location = new Point(28, 107);
-            txtemail.Name = "txtemail";
-            txtemail.Size = new Size(568, 27);
-            txtemail.TabIndex = 33;
-            // 
-            // txtcontact
-            // 
-            txtcontact.Location = new Point(799, 107);
-            txtcontact.Name = "txtcontact";
-            txtcontact.Size = new Size(568, 27);
-            txtcontact.TabIndex = 34;
-            // 
-            // txtaddress
-            // 
-            txtaddress.Location = new Point(28, 171);
-            txtaddress.Name = "txtaddress";
-            txtaddress.Size = new Size(1339, 27);
-            txtaddress.TabIndex = 35;
             // 
             // CustomerUI
             // 
