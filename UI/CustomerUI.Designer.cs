@@ -138,7 +138,7 @@
             tabPage1.Controls.Add(button1);
             tabPage1.Controls.Add(comboBox1);
             tabPage1.Controls.Add(textBox1);
-            tabPage1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            tabPage1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             tabPage1.ForeColor = Color.FromArgb(90, 122, 101);
             tabPage1.Location = new Point(4, 44);
             tabPage1.Margin = new Padding(4, 4, 4, 4);
@@ -290,6 +290,7 @@
             tabPage2.Controls.Add(label5);
             tabPage2.Controls.Add(label4);
             tabPage2.Controls.Add(label3);
+            tabPage2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             tabPage2.ForeColor = Color.FromArgb(90, 122, 101);
             tabPage2.Location = new Point(4, 44);
             tabPage2.Margin = new Padding(4, 4, 4, 4);
@@ -303,42 +304,72 @@
             // 
             // txtaddress
             // 
+<<<<<<< HEAD
+            txtaddress.Location = new Point(28, 171);
+            txtaddress.Name = "txtaddress";
+            txtaddress.Size = new Size(1339, 27);
+=======
             txtaddress.Location = new Point(35, 214);
             txtaddress.Margin = new Padding(4, 4, 4, 4);
             txtaddress.Name = "txtaddress";
             txtaddress.Size = new Size(1673, 31);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             txtaddress.TabIndex = 35;
             // 
             // txtcontact
             // 
+<<<<<<< HEAD
+            txtcontact.Location = new Point(799, 107);
+            txtcontact.Name = "txtcontact";
+            txtcontact.Size = new Size(568, 27);
+=======
             txtcontact.Location = new Point(999, 134);
             txtcontact.Margin = new Padding(4, 4, 4, 4);
             txtcontact.Name = "txtcontact";
             txtcontact.Size = new Size(709, 31);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             txtcontact.TabIndex = 34;
             // 
             // txtemail
             // 
+<<<<<<< HEAD
+            txtemail.Location = new Point(28, 107);
+            txtemail.Name = "txtemail";
+            txtemail.Size = new Size(568, 27);
+=======
             txtemail.Location = new Point(35, 134);
             txtemail.Margin = new Padding(4, 4, 4, 4);
             txtemail.Name = "txtemail";
             txtemail.Size = new Size(709, 31);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             txtemail.TabIndex = 33;
             // 
             // txtLname
             // 
+<<<<<<< HEAD
+            txtLname.Location = new Point(799, 39);
+            txtLname.Name = "txtLname";
+            txtLname.Size = new Size(568, 27);
+=======
             txtLname.Location = new Point(999, 49);
             txtLname.Margin = new Padding(4, 4, 4, 4);
             txtLname.Name = "txtLname";
             txtLname.Size = new Size(709, 31);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             txtLname.TabIndex = 32;
             // 
             // txtFname
             // 
+<<<<<<< HEAD
+            txtFname.Location = new Point(29, 39);
+            txtFname.Name = "txtFname";
+            txtFname.Size = new Size(568, 27);
+=======
             txtFname.Location = new Point(36, 49);
             txtFname.Margin = new Padding(4, 4, 4, 4);
             txtFname.Name = "txtFname";
             txtFname.Size = new Size(709, 31);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             txtFname.TabIndex = 31;
             // 
             // savecustomer
@@ -514,7 +545,11 @@
             label9.Location = new Point(999, 271);
             label9.Margin = new Padding(4, 0, 4, 0);
             label9.Name = "label9";
+<<<<<<< HEAD
+            label9.Size = new Size(132, 20);
+=======
             label9.Size = new Size(148, 25);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             label9.TabIndex = 13;
             label9.Text = "Registration Date";
             // 
@@ -524,7 +559,11 @@
             label8.Location = new Point(36, 271);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
+<<<<<<< HEAD
+            label8.Size = new Size(36, 20);
+=======
             label8.Size = new Size(42, 25);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             label8.TabIndex = 12;
             label8.Text = "City";
             // 
@@ -534,7 +573,11 @@
             label7.Location = new Point(36, 185);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
+<<<<<<< HEAD
+            label7.Size = new Size(112, 20);
+=======
             label7.Size = new Size(127, 25);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             label7.TabIndex = 11;
             label7.Text = "Street Address";
             // 
@@ -544,7 +587,11 @@
             label6.Location = new Point(999, 105);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
+<<<<<<< HEAD
+            label6.Size = new Size(115, 20);
+=======
             label6.Size = new Size(132, 25);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             label6.TabIndex = 10;
             label6.Text = "Phone Number";
             // 
@@ -554,7 +601,11 @@
             label5.Location = new Point(40, 105);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
+<<<<<<< HEAD
+            label5.Size = new Size(108, 20);
+=======
             label5.Size = new Size(124, 25);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             label5.TabIndex = 9;
             label5.Text = "Email Address";
             // 
@@ -564,7 +615,11 @@
             label4.Location = new Point(999, 20);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
+<<<<<<< HEAD
+            label4.Size = new Size(84, 20);
+=======
             label4.Size = new Size(95, 25);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             label4.TabIndex = 8;
             label4.Text = "Last Name";
             label4.Click += label4_Click;
@@ -575,7 +630,11 @@
             label3.Location = new Point(36, 20);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
+<<<<<<< HEAD
+            label3.Size = new Size(86, 20);
+=======
             label3.Size = new Size(97, 25);
+>>>>>>> 09bb5081b2e0a811d54a43d84e4e8e8d9230fefd
             label3.TabIndex = 7;
             label3.Text = "First Name";
             // 
