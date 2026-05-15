@@ -21,7 +21,6 @@ namespace FinalProject_G29
 
         private void button2_Click(object sender, EventArgs e)
         {
-            LoadChildForm(new CustomerUI());
         }
 
 
@@ -40,6 +39,40 @@ namespace FinalProject_G29
             this.mainContentPanel.Controls.Add(childForm);
             this.mainContentPanel.Tag = childForm;
             childForm.Show();
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+            LoadChildForm(new CustomerUI());
+        }
+
+        private void mainContentPanel_Paint(object sender, PaintEventArgs e)
+        {
+            //File.Show(btnFile, new Point(0, btnFile.Height));
+        }
+
+        private void contextMenuStrip1_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+        }
+
+
+
+        private void btnFile_MouseHover(object sender, EventArgs e)
+        {
+            File.Show(btnFile, new Point(0, btnFile.Height));
+
+        }
+
+        private void button13_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            LoadChildForm(new InstallationUI());
+
         }
     }
 }

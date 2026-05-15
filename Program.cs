@@ -13,11 +13,8 @@ namespace FinalProject_G29
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-//<<<<<<< HEAD
-            //Application.Run(new Dashboard());
-//=======
+
             Application.Run(new Dashboard());
-//>>>>>>> 87c4a3404f928750f16bd9868cf7bbdcc58bd3f2
         }
     }
 }
