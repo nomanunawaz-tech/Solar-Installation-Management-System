@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
 
 namespace FinalProject_G29.UI
 {
@@ -13,68 +7,60 @@ namespace FinalProject_G29.UI
         public CustomerUI()
         {
             InitializeComponent();
+            ApplyEmbeddedLayout();
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void ApplyEmbeddedLayout()
         {
+            EmbeddedPageHelper.ApplyStandardLayout(
+                this, tabControl1, "Customers", "Manage customer records",
+                label1, label2, viewcustomers);
 
+            tabPage1.Controls.Remove(dataGridView1);
+            tabPage1.Controls.Remove(textBox1);
+            tabPage1.Controls.Remove(comboBox1);
+            tabPage1.Controls.Remove(button1);
+            tabPage1.Controls.Remove(button2);
+
+            if (dataGridView1.Columns.Contains("edit"))
+                dataGridView1.Columns.Remove("edit");
+            if (dataGridView1.Columns.Contains("del"))
+                dataGridView1.Columns.Remove("del");
+
+            var btnNew = SimUiHelper.CreateToolbarButton("+ New Customer", primary: true);
+            btnNew.Click += (_, _) => tabControl1.SelectedIndex = 1;
+
+            comboBox1.Width = 150;
+            comboBox1.Margin = new Padding(0, 0, 8, 0);
+            button1.Text = "Export";
+            SimUiHelper.StyleSecondaryButton(button1, "Export");
+            button1.Size = new Size(90, 34);
+            button1.Margin = new Padding(0, 0, 8, 0);
+
+            var btnExport = SimUiHelper.CreateToolbarButton("Export");
+            EmbeddedPageHelper.SetupListTab(
+                tabPage1, dataGridView1,
+                new Control[] { comboBox1, btnNew, btnExport },
+                tabControl1);
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void panel2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void radioButton3_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tabPage2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label12_Click(object sender, EventArgs e)
-        {
-
-        }
         private void CustomerUI_Load(object sender, EventArgs e)
         {
-            // Set background colors
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.GridColor = Color.FromArgb(235, 235, 235);
-
-            // Header Styling
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(127, 140, 141);
-            dataGridView1.ColumnHeadersHeight = 45;
-
-            // Row Styling
-            dataGridView1.RowTemplate.Height = 50;
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(240, 245, 241);
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.Black;
+            if (dataGridView1.Rows.Count == 0)
+            {
+                dataGridView1.Rows.Add("CU-001", "Ahmed Raza", "ahmed@email.com", "0321-1234567", "Lahore", "2", "Jan 2024");
+                dataGridView1.Rows.Add("CU-002", "Sara Khan", "sara@email.com", "0333-9876543", "Karachi", "1", "Feb 2024");
+            }
+            SimUiHelper.FillActionCells(dataGridView1);
         }
+
+        private void label1_Click(object sender, EventArgs e) { }
+        private void button1_Click(object sender, EventArgs e) { }
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
+        private void panel2_Paint(object sender, PaintEventArgs e) { }
+        private void label4_Click(object sender, EventArgs e) { }
+        private void radioButton3_CheckedChanged(object sender, EventArgs e) { }
+        private void tabPage2_Click(object sender, EventArgs e) { }
+        private void label12_Click(object sender, EventArgs e) { }
     }
 }

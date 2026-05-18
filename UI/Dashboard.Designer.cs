@@ -234,6 +234,7 @@
             button4.TabIndex = 6;
             button4.Text = "📋 Work Orders";
             button4.UseVisualStyleBackColor = false;
+            button4.Click += button4_Click;
             // 
             // button5
             // 
@@ -248,6 +249,7 @@
             button5.TabIndex = 8;
             button5.Text = "📝 Permits";
             button5.UseVisualStyleBackColor = false;
+            button5.Click += button5_Click;
             // 
             // button6
             // 
@@ -262,6 +264,7 @@
             button6.TabIndex = 6;
             button6.Text = "🔍 Inspections";
             button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
             // button7
             // 
@@ -276,6 +279,7 @@
             button7.TabIndex = 6;
             button7.Text = "💳 Invoices";
             button7.UseVisualStyleBackColor = false;
+            button7.Click += button7_Click;
             // 
             // button8
             // 
@@ -290,6 +294,7 @@
             button8.TabIndex = 6;
             button8.Text = "💹 Payments";
             button8.UseVisualStyleBackColor = false;
+            button8.Click += button8_Click;
             // 
             // button9
             // 
@@ -304,6 +309,7 @@
             button9.TabIndex = 8;
             button9.Text = "⚡ Energy Readings";
             button9.UseVisualStyleBackColor = false;
+            button9.Click += button9_Click;
             // 
             // button10
             // 
@@ -318,6 +324,7 @@
             button10.TabIndex = 10;
             button10.Text = "🗂️ Product Catalog";
             button10.UseVisualStyleBackColor = false;
+            button10.Click += button10_Click;
             // 
             // button11
             // 
@@ -332,6 +339,7 @@
             button11.TabIndex = 8;
             button11.Text = "👨‍🔧 Technicians";
             button11.UseVisualStyleBackColor = false;
+            button11.Click += button11_Click;
             // 
             // pictureBox1
             // 

@@ -1,6 +1,6 @@
 ﻿namespace FinalProject_G29.UI
 {
-    partial class PrpertiesUI
+    partial class PropertiesUI
     {
         /// <summary>
         /// Required designer variable.
