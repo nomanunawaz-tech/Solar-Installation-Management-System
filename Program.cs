@@ -14,7 +14,7 @@ namespace FinalProject_G29
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            Application.Run(new Dashboard());
+            Application.Run(new LoginForm());
         }
     }
 }
