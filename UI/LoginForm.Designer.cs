@@ -15,218 +15,203 @@ namespace FinalProject_G29.UI
 
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            
+            // Main panel with gradient effect
             _pnlMainContainer = new Panel();
             _pnlFormContainer = new Panel();
+            
+            // Title and subtitle
             _lblTitle = new Label();
             _lblSubtitle = new Label();
+            
+            // Username
             _lblUsername = new Label();
             _txtUsername = new TextBox();
+            
+            // Password
             _lblPassword = new Label();
             _txtPassword = new TextBox();
+            
+            // Remember me checkbox
             _chkRememberMe = new CheckBox();
-            _lnkForgotPassword = new LinkLabel();
+            
+            // Buttons
             _btnLogin = new Button();
             _btnClear = new Button();
+            _lnkForgotPassword = new LinkLabel();
+            
+            // Status label
             _lblStatus = new Label();
-            _pnlMainContainer.SuspendLayout();
-            _pnlFormContainer.SuspendLayout();
+
+            // Suspend layout
+            ((System.ComponentModel.ISupportInitialize)_pnlMainContainer).BeginInit();
             SuspendLayout();
-            // 
-            // _pnlMainContainer
-            // 
-            _pnlMainContainer.BackColor = Color.FromArgb(240, 244, 248);
-            _pnlMainContainer.Controls.Add(_pnlFormContainer);
+
+            // Main container setup
             _pnlMainContainer.Dock = DockStyle.Fill;
+            _pnlMainContainer.BackColor = Color.FromArgb(240, 244, 248);
             _pnlMainContainer.Location = new Point(0, 0);
-            _pnlMainContainer.Margin = new Padding(4, 4, 4, 4);
             _pnlMainContainer.Name = "_pnlMainContainer";
-            _pnlMainContainer.Size = new Size(1350, 900);
-            _pnlMainContainer.TabIndex = 0;
-            _pnlMainContainer.Paint += _pnlMainContainer_Paint;
-            // 
-            // _pnlFormContainer
-            // 
+            _pnlMainContainer.Size = new Size(900, 600);
+            Controls.Add(_pnlMainContainer);
+
+            // Form container - centered white box
             _pnlFormContainer.BackColor = Color.White;
-            _pnlFormContainer.Controls.Add(_lblTitle);
-            _pnlFormContainer.Controls.Add(_lblSubtitle);
-            _pnlFormContainer.Controls.Add(_lblUsername);
-            _pnlFormContainer.Controls.Add(_txtUsername);
-            _pnlFormContainer.Controls.Add(_lblPassword);
-            _pnlFormContainer.Controls.Add(_txtPassword);
-            _pnlFormContainer.Controls.Add(_chkRememberMe);
-            _pnlFormContainer.Controls.Add(_lnkForgotPassword);
-            _pnlFormContainer.Controls.Add(_btnLogin);
-            _pnlFormContainer.Controls.Add(_btnClear);
-            _pnlFormContainer.Controls.Add(_lblStatus);
-            _pnlFormContainer.Location = new Point(450, 150);
-            _pnlFormContainer.Margin = new Padding(4, 4, 4, 4);
+            _pnlFormContainer.BorderStyle = BorderStyle.None;
+            _pnlFormContainer.Location = new Point(300, 100);
             _pnlFormContainer.Name = "_pnlFormContainer";
-            _pnlFormContainer.Padding = new Padding(45, 45, 45, 45);
-            _pnlFormContainer.Size = new Size(450, 600);
-            _pnlFormContainer.TabIndex = 0;
-            // 
-            // _lblTitle
-            // 
+            _pnlFormContainer.Size = new Size(300, 400);
+            _pnlFormContainer.Padding = new Padding(30);
+            _pnlMainContainer.Controls.Add(_pnlFormContainer);
+
+            // Title
+            _lblTitle.AutoSize = false;
             _lblTitle.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
             _lblTitle.ForeColor = Color.FromArgb(33, 150, 243);
-            _lblTitle.Location = new Point(45, 45);
-            _lblTitle.Margin = new Padding(4, 0, 4, 0);
+            _lblTitle.Location = new Point(30, 30);
             _lblTitle.Name = "_lblTitle";
-            _lblTitle.Size = new Size(360, 60);
-            _lblTitle.TabIndex = 0;
+            _lblTitle.Size = new Size(240, 40);
             _lblTitle.Text = "Welcome";
             _lblTitle.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // _lblSubtitle
-            // 
-            _lblSubtitle.Font = new Font("Segoe UI", 10F);
+            _pnlFormContainer.Controls.Add(_lblTitle);
+
+            // Subtitle
+            _lblSubtitle.AutoSize = false;
+            _lblSubtitle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             _lblSubtitle.ForeColor = Color.FromArgb(117, 117, 117);
-            _lblSubtitle.Location = new Point(45, 105);
-            _lblSubtitle.Margin = new Padding(4, 0, 4, 0);
+            _lblSubtitle.Location = new Point(30, 70);
             _lblSubtitle.Name = "_lblSubtitle";
-            _lblSubtitle.Size = new Size(360, 30);
-            _lblSubtitle.TabIndex = 1;
+            _lblSubtitle.Size = new Size(240, 20);
             _lblSubtitle.Text = "Sign in to your account";
             _lblSubtitle.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // _lblUsername
-            // 
+            _pnlFormContainer.Controls.Add(_lblSubtitle);
+
+            // Username label
             _lblUsername.AutoSize = true;
-            _lblUsername.Font = new Font("Segoe UI", 9F);
+            _lblUsername.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             _lblUsername.ForeColor = Color.FromArgb(66, 66, 66);
-            _lblUsername.Location = new Point(45, 150);
-            _lblUsername.Margin = new Padding(4, 0, 4, 0);
+            _lblUsername.Location = new Point(30, 100);
             _lblUsername.Name = "_lblUsername";
-            _lblUsername.Size = new Size(91, 25);
-            _lblUsername.TabIndex = 2;
+            _lblUsername.Size = new Size(67, 15);
             _lblUsername.Text = "Username";
-            // 
-            // _txtUsername
-            // 
+            _pnlFormContainer.Controls.Add(_lblUsername);
+
+            // Username textbox
             _txtUsername.BackColor = Color.FromArgb(245, 245, 245);
             _txtUsername.BorderStyle = BorderStyle.FixedSingle;
             _txtUsername.Font = new Font("Segoe UI", 10F);
             _txtUsername.ForeColor = Color.FromArgb(33, 33, 33);
-            _txtUsername.Location = new Point(45, 177);
-            _txtUsername.Margin = new Padding(4, 4, 4, 4);
+            _txtUsername.Location = new Point(30, 118);
             _txtUsername.Name = "_txtUsername";
+            _txtUsername.Size = new Size(240, 28);
+            _txtUsername.Padding = new Padding(8);
             _txtUsername.PlaceholderText = "Enter your username";
-            _txtUsername.Size = new Size(359, 34);
-            _txtUsername.TabIndex = 3;
-            // 
-            // _lblPassword
-            // 
+            _pnlFormContainer.Controls.Add(_txtUsername);
+
+            // Password label
             _lblPassword.AutoSize = true;
-            _lblPassword.Font = new Font("Segoe UI", 9F);
+            _lblPassword.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             _lblPassword.ForeColor = Color.FromArgb(66, 66, 66);
-            _lblPassword.Location = new Point(45, 232);
-            _lblPassword.Margin = new Padding(4, 0, 4, 0);
+            _lblPassword.Location = new Point(30, 155);
             _lblPassword.Name = "_lblPassword";
-            _lblPassword.Size = new Size(87, 25);
-            _lblPassword.TabIndex = 4;
+            _lblPassword.Size = new Size(61, 15);
             _lblPassword.Text = "Password";
-            // 
-            // _txtPassword
-            // 
+            _pnlFormContainer.Controls.Add(_lblPassword);
+
+            // Password textbox
             _txtPassword.BackColor = Color.FromArgb(245, 245, 245);
             _txtPassword.BorderStyle = BorderStyle.FixedSingle;
             _txtPassword.Font = new Font("Segoe UI", 10F);
             _txtPassword.ForeColor = Color.FromArgb(33, 33, 33);
-            _txtPassword.Location = new Point(45, 260);
-            _txtPassword.Margin = new Padding(4, 4, 4, 4);
+            _txtPassword.Location = new Point(30, 173);
             _txtPassword.Name = "_txtPassword";
-            _txtPassword.PlaceholderText = "Enter your password";
-            _txtPassword.Size = new Size(359, 34);
-            _txtPassword.TabIndex = 5;
+            _txtPassword.Size = new Size(240, 28);
             _txtPassword.UseSystemPasswordChar = true;
-            // 
-            // _chkRememberMe
-            // 
+            _txtPassword.PlaceholderText = "Enter your password";
+            _pnlFormContainer.Controls.Add(_txtPassword);
+
+            // Remember me checkbox
             _chkRememberMe.AutoSize = true;
             _chkRememberMe.Font = new Font("Segoe UI", 9F);
             _chkRememberMe.ForeColor = Color.FromArgb(66, 66, 66);
-            _chkRememberMe.Location = new Point(45, 315);
-            _chkRememberMe.Margin = new Padding(4, 4, 4, 4);
+            _chkRememberMe.Location = new Point(30, 210);
             _chkRememberMe.Name = "_chkRememberMe";
-            _chkRememberMe.Size = new Size(154, 29);
+            _chkRememberMe.Size = new Size(101, 19);
             _chkRememberMe.TabIndex = 0;
             _chkRememberMe.Text = "Remember me";
             _chkRememberMe.UseVisualStyleBackColor = true;
-            // 
-            // _lnkForgotPassword
-            // 
+            _pnlFormContainer.Controls.Add(_chkRememberMe);
+
+            // Forgot password link
             _lnkForgotPassword.AutoSize = true;
             _lnkForgotPassword.Font = new Font("Segoe UI", 9F);
-            _lnkForgotPassword.LinkColor = Color.FromArgb(33, 150, 243);
-            _lnkForgotPassword.Location = new Point(248, 315);
-            _lnkForgotPassword.Margin = new Padding(4, 0, 4, 0);
+            _lnkForgotPassword.Location = new Point(165, 210);
             _lnkForgotPassword.Name = "_lnkForgotPassword";
-            _lnkForgotPassword.Size = new Size(156, 25);
+            _lnkForgotPassword.Size = new Size(105, 15);
             _lnkForgotPassword.TabIndex = 1;
             _lnkForgotPassword.TabStop = true;
             _lnkForgotPassword.Text = "Forgot password?";
+            _lnkForgotPassword.LinkColor = Color.FromArgb(33, 150, 243);
             _lnkForgotPassword.VisitedLinkColor = Color.FromArgb(33, 150, 243);
             _lnkForgotPassword.LinkClicked += LnkForgotPassword_LinkClicked;
-            // 
-            // _btnLogin
-            // 
+            _pnlFormContainer.Controls.Add(_lnkForgotPassword);
+
+            // Login button
             _btnLogin.BackColor = Color.FromArgb(33, 150, 243);
-            _btnLogin.FlatAppearance.BorderSize = 0;
             _btnLogin.FlatStyle = FlatStyle.Flat;
+            _btnLogin.FlatAppearance.BorderSize = 0;
             _btnLogin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             _btnLogin.ForeColor = Color.White;
-            _btnLogin.Location = new Point(45, 368);
-            _btnLogin.Margin = new Padding(4, 4, 4, 4);
+            _btnLogin.Location = new Point(30, 245);
             _btnLogin.Name = "_btnLogin";
-            _btnLogin.Size = new Size(360, 57);
+            _btnLogin.Size = new Size(240, 38);
             _btnLogin.TabIndex = 2;
             _btnLogin.Text = "Sign In";
             _btnLogin.UseVisualStyleBackColor = false;
             _btnLogin.Click += BtnLogin_Click;
-            // 
-            // _btnClear
-            // 
+            _pnlFormContainer.Controls.Add(_btnLogin);
+
+            // Clear button
             _btnClear.BackColor = Color.FromArgb(245, 245, 245);
-            _btnClear.FlatAppearance.BorderColor = Color.FromArgb(224, 224, 224);
             _btnClear.FlatStyle = FlatStyle.Flat;
+            _btnClear.FlatAppearance.BorderSize = 1;
+            _btnClear.FlatAppearance.BorderColor = Color.FromArgb(224, 224, 224);
             _btnClear.Font = new Font("Segoe UI", 10F);
             _btnClear.ForeColor = Color.FromArgb(66, 66, 66);
-            _btnClear.Location = new Point(45, 435);
-            _btnClear.Margin = new Padding(4, 4, 4, 4);
+            _btnClear.Location = new Point(30, 290);
             _btnClear.Name = "_btnClear";
-            _btnClear.Size = new Size(360, 57);
+            _btnClear.Size = new Size(240, 38);
             _btnClear.TabIndex = 3;
             _btnClear.Text = "Clear";
             _btnClear.UseVisualStyleBackColor = false;
             _btnClear.Click += BtnClear_Click;
-            // 
-            // _lblStatus
-            // 
+            _pnlFormContainer.Controls.Add(_btnClear);
+
+            // Status label
+            _lblStatus.AutoSize = false;
             _lblStatus.Font = new Font("Segoe UI", 9F);
             _lblStatus.ForeColor = Color.FromArgb(244, 67, 54);
-            _lblStatus.Location = new Point(45, 502);
-            _lblStatus.Margin = new Padding(4, 0, 4, 0);
+            _lblStatus.Location = new Point(30, 335);
             _lblStatus.Name = "_lblStatus";
-            _lblStatus.Size = new Size(360, 75);
-            _lblStatus.TabIndex = 6;
+            _lblStatus.Size = new Size(240, 50);
+            _lblStatus.Text = "";
             _lblStatus.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // LoginForm
-            // 
-            AutoScaleDimensions = new SizeF(144F, 144F);
+            _pnlFormContainer.Controls.Add(_lblStatus);
+
+            // Form properties
+            AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(1350, 900);
-            Controls.Add(_pnlMainContainer);
+            ClientSize = new Size(900, 600);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Margin = new Padding(4, 4, 4, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Final Project - Login";
-            _pnlMainContainer.ResumeLayout(false);
-            _pnlFormContainer.ResumeLayout(false);
-            _pnlFormContainer.PerformLayout();
+            Icon = null;
+            
+            ((System.ComponentModel.ISupportInitialize)_pnlMainContainer).EndInit();
             ResumeLayout(false);
         }
 
