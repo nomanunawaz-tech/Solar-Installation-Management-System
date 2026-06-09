@@ -7,10 +7,10 @@ namespace FinalProject_G29.Models
     public class PurchaseOrderItem
     {
         [Key]
-        [Column("purchase_order_item_id")]
+        [Column("po_item_id")]
         public int PurchaseOrderItemId { get; set; }
 
-        [Column("purchase_order_id")]
+        [Column("po_id")]
         public int PurchaseOrderId { get; set; }
 
         [Column("product_id")]
@@ -21,6 +21,15 @@ namespace FinalProject_G29.Models
 
         [Column("unit_price", TypeName = "decimal(12,2)")]
         public decimal UnitPrice { get; set; }
+
+        [Column("total_price", TypeName = "decimal(12,2)")]
+        public decimal TotalPrice { get; set; }
+
+        [Column("received_quantity")]
+        public int ReceivedQuantity { get; set; }
+
+        [Column("created_at")]
+        public DateTime CreatedAt { get; set; }
 
         [ForeignKey(nameof(PurchaseOrderId))]
         public virtual PurchaseOrder? PurchaseOrder { get; set; }

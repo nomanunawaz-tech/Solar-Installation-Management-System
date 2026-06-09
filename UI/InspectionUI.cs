@@ -1,151 +1,223 @@
-using System.Drawing;
-using System.Windows.Forms;
+using FinalProject_G29.BL;
+using FinalProject_G29.Models;
 
 namespace FinalProject_G29.UI
 {
     public class InspectionUI : Form
     {
+        private readonly InspectionBL _bl = new();
+        private readonly InstallationBL _installBl = new();
+        private readonly TechnicianBL _techBl = new();
+        private DataGridView _grid = null!;
+        private TabControl _tabs = null!;
+        private ComboBox _cmbInstall = null!;
+        private ComboBox _cmbTech = null!;
+        private DateTimePicker _dtInspect = null!;
+        private DateTimePicker _dtNext = null!;
+        private ComboBox _cmbResult = null!;
+        private TextBox _txtFindings = null!;
+        private Button _btnSave = null!;
+        private int _editId;
+
         public InspectionUI()
         {
             EmbeddedPageHelper.PrepareForm(this);
-
             var (shell, contentArea) = SimUiHelper.CreatePageShell("Inspections", "Manage system inspections");
 
-            var tabControl = new TabControl();
-            SimUiHelper.StyleTabControl(tabControl);
-            tabControl.Dock = DockStyle.Fill;
+            _tabs = new TabControl();
+            SimUiHelper.StyleTabControl(_tabs);
+            _tabs.Dock = DockStyle.Fill;
 
             var listTab = new TabPage("Inspection List") { BackColor = SimUiHelper.Background };
             var formTab = new TabPage("Add / Edit Inspection") { BackColor = SimUiHelper.Background };
 
-            var grid = new DataGridView();
-            grid.Columns.AddRange(
-                new DataGridViewTextBoxColumn { HeaderText = "#", Name = "id" },
-                new DataGridViewTextBoxColumn { HeaderText = "INSTALLATION", Name = "inst" },
-                new DataGridViewTextBoxColumn { HeaderText = "TECHNICIAN", Name = "tech" },
-                new DataGridViewTextBoxColumn { HeaderText = "DATE", Name = "date" },
-                new DataGridViewTextBoxColumn { HeaderText = "RESULT", Name = "result" },
-                new DataGridViewTextBoxColumn { HeaderText = "NEXT DUE", Name = "next" }
+            _grid = new DataGridView();
+            _grid.Columns.AddRange(
+                new DataGridViewTextBoxColumn { HeaderText = "ID", Name = "colId" },
+                new DataGridViewTextBoxColumn { HeaderText = "INSTALLATION", Name = "colInst" },
+                new DataGridViewTextBoxColumn { HeaderText = "TECHNICIAN", Name = "colTech" },
+                new DataGridViewTextBoxColumn { HeaderText = "DATE", Name = "colDate" },
+                new DataGridViewTextBoxColumn { HeaderText = "RESULT", Name = "colResult" }
             );
-            grid.Rows.Add("INS-001", "IN-001", "Usman Ali", "2025-01-15", "Pass", "2025-07-15");
-            grid.Rows.Add("INS-002", "IN-002", "Hamid Shah", "2025-03-10", "Conditional", "2025-06-10");
 
             var btnNew = SimUiHelper.CreateToolbarButton("+ New", primary: true);
-            btnNew.Click += (_, _) => tabControl.SelectedTab = formTab;
+            btnNew.Click += (_, _) => { ClearForm(); _tabs.SelectedTab = formTab; };
 
-            EmbeddedPageHelper.SetupListTab(listTab, grid, new Control[] { btnNew }, tabControl);
+            EmbeddedPageHelper.SetupListTab(listTab, _grid, new Control[] { btnNew }, _tabs);
+            _grid.CellClick += Grid_CellClick;
 
-            var formLayout = new TableLayoutPanel
+            BuildForm(formTab);
+
+            _tabs.TabPages.Add(listTab);
+            _tabs.TabPages.Add(formTab);
+            contentArea.Controls.Add(_tabs);
+            Controls.Add(shell);
+
+            Load += (_, _) => { LoadDropdowns(); RefreshGrid(); };
+        }
+
+        private void BuildForm(TabPage formTab)
+        {
+            _cmbInstall = SimUiHelper.CreateComboBox("-- Select --");
+            _cmbTech = SimUiHelper.CreateComboBox("-- Select --");
+            _dtInspect = new DateTimePicker { Format = DateTimePickerFormat.Short, Dock = DockStyle.Top };
+            _dtNext = new DateTimePicker { Format = DateTimePickerFormat.Short, Dock = DockStyle.Top };
+            _cmbResult = SimUiHelper.CreateComboBox("Pass", "Fail", "Conditional Pass");
+            _txtFindings = new TextBox { Multiline = true, Height = 100, Dock = DockStyle.Top };
+
+            var table = new TableLayoutPanel { ColumnCount = 2, Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(16) };
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+
+            void Add(int col, int row, string label, Control c, bool req = false)
             {
-                Dock = DockStyle.Fill,
-                ColumnCount = 2,
-                RowCount = 1,
-                Padding = new Padding(8)
-            };
-            formLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
-            formLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62F));
-            formLayout.Controls.Add(CreatePanel("Inspection Details", BuildDetailsForm()), 0, 0);
-            formLayout.Controls.Add(CreatePanel("Checklist & Findings", BuildChecklistForm()), 1, 0);
+                var wrap = new Panel { Dock = DockStyle.Fill, Padding = new Padding(6) };
+                var lbl = SimUiHelper.CreateFieldLabel(label, req);
+                lbl.Dock = DockStyle.Top;
+                c.Dock = DockStyle.Top;
+                wrap.Controls.Add(c);
+                wrap.Controls.Add(lbl);
+                table.Controls.Add(wrap, col, row);
+            }
 
-            var btnSave = new Button();
+            Add(0, 0, "Installation", _cmbInstall, true);
+            Add(1, 0, "Technician", _cmbTech, true);
+            Add(0, 1, "Inspection Date", _dtInspect, true);
+            Add(1, 1, "Next Due Date", _dtNext);
+            Add(0, 2, "Result", _cmbResult, true);
+            Add(1, 2, "Findings", _txtFindings);
+
+            _btnSave = new Button();
             var btnDelete = new Button();
             var btnReset = new Button();
-            SimUiHelper.StylePrimaryButton(btnSave, "💾 Save Inspection");
+            SimUiHelper.StylePrimaryButton(_btnSave, "Save");
             SimUiHelper.StyleDangerButton(btnDelete, "Delete");
             SimUiHelper.StyleSecondaryButton(btnReset, "Reset");
+            _btnSave.Click += (_, _) => SaveRecord();
+            btnDelete.Click += (_, _) => DeleteRecord();
+            btnReset.Click += (_, _) => ClearForm();
 
-            var formCard = SimUiHelper.CreateTableCard();
-            var formWrapper = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
-            formWrapper.Controls.Add(SimUiHelper.CreateFormActions(btnSave, btnDelete, btnReset));
-            formWrapper.Controls.Add(formLayout);
-            formCard.Controls.Add(formWrapper);
-
+            var card = SimUiHelper.CreateTableCard();
+            var wrap = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
+            wrap.Controls.Add(SimUiHelper.CreateFormActions(_btnSave, btnDelete, btnReset));
+            wrap.Controls.Add(table);
+            card.Controls.Add(wrap);
             formTab.Padding = new Padding(12, 8, 12, 12);
-            formTab.Controls.Add(formCard);
-
-            tabControl.TabPages.Add(listTab);
-            tabControl.TabPages.Add(formTab);
-
-            contentArea.Controls.Add(tabControl);
-            Controls.Add(shell);
+            formTab.Controls.Add(card);
         }
 
-        private static Panel CreatePanel(string title, Control content)
+        private void LoadDropdowns()
         {
-            var panel = new Panel
-            {
-                Dock = DockStyle.Fill,
-                BackColor = SimUiHelper.Card,
-                Padding = new Padding(14),
-                Margin = new Padding(4)
-            };
-            panel.Paint += (_, e) =>
-            {
-                using var pen = new Pen(SimUiHelper.Border);
-                e.Graphics.DrawRectangle(pen, 0, 0, panel.Width - 1, panel.Height - 1);
-            };
+            var installs = _installBl.GetAll()
+                .Select(i => new UiComboItem { Id = i.InstallationId, Text = i.ProjectNumber })
+                .ToList();
+            UiCombo.Fill(_cmbInstall, installs, "-- Select --");
 
-            var header = new Label
-            {
-                Text = title,
-                Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold),
-                ForeColor = SimUiHelper.Primary,
-                Dock = DockStyle.Top,
-                Height = 28
-            };
-            content.Dock = DockStyle.Fill;
-            panel.Controls.Add(content);
-            panel.Controls.Add(header);
-            return panel;
+            var techs = _techBl.GetActive()
+                .Select(t => new UiComboItem { Id = t.TechnicianId, Text = t.FullName })
+                .ToList();
+            UiCombo.Fill(_cmbTech, techs, "-- Select --");
         }
 
-        private static Panel BuildDetailsForm()
+        private void RefreshGrid()
         {
-            var p = new Panel { AutoScroll = true, Padding = new Padding(0, 8, 0, 0) };
-            int y = 8;
-            void Add(string label, Control c, bool req = false)
+            _grid.Rows.Clear();
+            var installs = _installBl.GetAll().ToDictionary(i => i.InstallationId, i => i.ProjectNumber);
+            var techs = _techBl.GetAll().ToDictionary(t => t.TechnicianId, t => t.FullName);
+            foreach (var ins in _bl.GetAll())
             {
-                var lbl = SimUiHelper.CreateFieldLabel(label, req);
-                lbl.Location = new Point(0, y);
-                c.Location = new Point(0, y + 22);
-                c.Width = 280;
-                p.Controls.Add(lbl);
-                p.Controls.Add(c);
-                y += 58;
+                string inst = installs.TryGetValue(ins.InstallationId, out var n) ? n : "";
+                string tech = techs.TryGetValue(ins.TechnicianId, out var tn) ? tn : "";
+                _grid.Rows.Add(ins.InspectionId, inst, tech, ins.InspectionDate.ToString("yyyy-MM-dd"), ins.Result);
             }
-            Add("Installation", SimUiHelper.CreateComboBox("-- Select --", "IN-001", "IN-002"), true);
-            Add("Inspector (Technician)", SimUiHelper.CreateComboBox("-- Assign Inspector --", "Usman Ali", "Hamid Shah"), true);
-            Add("Inspection Date", new DateTimePicker { Format = DateTimePickerFormat.Short }, true);
-            Add("Next Due Date", new DateTimePicker { Format = DateTimePickerFormat.Short });
-            Add("Result", SimUiHelper.CreateComboBox("-- Select Result --", "Pass", "Fail", "Conditional", "Pending"), true);
-            return p;
+            SimUiHelper.FillActionCells(_grid);
         }
 
-        private static Panel BuildChecklistForm()
+        private void Grid_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
-            var p = new Panel { AutoScroll = true, Padding = new Padding(0, 8, 0, 0) };
-            var checks = new FlowLayoutPanel
+            if (e.RowIndex < 0) return;
+            int id = Convert.ToInt32(_grid.Rows[e.RowIndex].Cells["colId"].Value);
+            string col = _grid.Columns[e.ColumnIndex].Name;
+            if (col == "colEdit")
             {
-                Location = new Point(0, 8),
-                Size = new Size(500, 120),
-                WrapContents = true
-            };
-            foreach (var item in new[] { "Panel condition OK", "Inverter functioning", "Wiring & connections", "Battery check (if any)", "Mounting structure", "Net meter reading", "Safety isolators", "Ground connections" })
-                checks.Controls.Add(new CheckBox { Text = item, AutoSize = true, Checked = item is "Panel condition OK" or "Inverter functioning" or "Wiring & connections" or "Mounting structure" or "Ground connections" });
+                LoadToForm(id);
+                _tabs.SelectedIndex = 1;
+            }
+            else if (col == "colDelete")
+            {
+                if (MessageBox.Show("Delete this inspection?", "Confirm", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    var (ok, msg) = _bl.Delete(id);
+                    MessageBox.Show(msg);
+                    if (ok) RefreshGrid();
+                }
+            }
+        }
 
-            var lbl = SimUiHelper.CreateFieldLabel("Detailed Findings");
-            lbl.Location = new Point(0, 140);
-            var txt = new TextBox
+        private void LoadToForm(int id)
+        {
+            var ins = _bl.GetById(id);
+            if (ins == null) return;
+            _editId = ins.InspectionId;
+            UiCombo.SelectById(_cmbInstall, ins.InstallationId);
+            UiCombo.SelectById(_cmbTech, ins.TechnicianId);
+            _dtInspect.Value = ins.InspectionDate.ToDateTime(TimeOnly.MinValue);
+            if (ins.NextInspectionDue.HasValue) _dtNext.Value = ins.NextInspectionDue.Value.ToDateTime(TimeOnly.MinValue);
+            _cmbResult.Text = ins.Result;
+            _txtFindings.Text = ins.Findings ?? "";
+        }
+
+        private void SaveRecord()
+        {
+            if (ValidationHelper.RequireCombo(_cmbInstall, "installation") is string iErr)
             {
-                Multiline = true,
-                Location = new Point(0, 166),
-                Size = new Size(500, 90),
-                PlaceholderText = "Describe inspection findings..."
+                MessageBox.Show(iErr);
+                return;
+            }
+            if (ValidationHelper.RequireCombo(_cmbTech, "technician") is string tErr)
+            {
+                MessageBox.Show(tErr);
+                return;
+            }
+
+            var item = new Inspection
+            {
+                InspectionId = _editId,
+                InstallationId = UiCombo.SelectedId(_cmbInstall),
+                TechnicianId = UiCombo.SelectedId(_cmbTech),
+                InspectionDate = DateOnly.FromDateTime(_dtInspect.Value),
+                InspectionType = "Final",
+                Result = _cmbResult.Text,
+                Findings = string.IsNullOrWhiteSpace(_txtFindings.Text) ? null : _txtFindings.Text.Trim(),
+                NextInspectionDue = DateOnly.FromDateTime(_dtNext.Value)
             };
-            p.Controls.Add(checks);
-            p.Controls.Add(lbl);
-            p.Controls.Add(txt);
-            return p;
+
+            var (ok, msg) = _bl.Save(item);
+            MessageBox.Show(msg);
+            if (ok)
+            {
+                _editId = item.InspectionId;
+                RefreshGrid();
+                _tabs.SelectedIndex = 0;
+            }
+        }
+
+        private void DeleteRecord()
+        {
+            if (_editId <= 0) { MessageBox.Show("Select an inspection first."); return; }
+            if (MessageBox.Show("Delete this inspection?", "Confirm", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            var (ok, msg) = _bl.Delete(_editId);
+            MessageBox.Show(msg);
+            if (ok) { ClearForm(); RefreshGrid(); }
+        }
+
+        private void ClearForm()
+        {
+            _editId = 0;
+            _cmbInstall.SelectedIndex = 0;
+            _cmbTech.SelectedIndex = 0;
+            _cmbResult.SelectedIndex = 0;
+            _txtFindings.Clear();
         }
     }
 }

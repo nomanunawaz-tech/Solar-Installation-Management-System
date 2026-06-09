@@ -12,6 +12,10 @@ namespace FinalProject_G29.UI
         protected readonly TextBox SearchBox;
         protected readonly Panel FormContent;
         protected readonly FlowLayoutPanel Toolbar;
+        protected readonly Button BtnSave;
+        protected readonly Button BtnDelete;
+        protected readonly Button BtnReset;
+        protected int EditId;
 
         public ModulePageForm(string title, string breadcrumb, string listTabText, string formTabText)
         {
@@ -40,15 +44,21 @@ namespace FinalProject_G29.UI
 
             var searchPanel = SimUiHelper.CreateSearchBox(out var searchBox);
             SearchBox = searchBox;
+            SearchBox.TextChanged += (_, _) => ApplySearch();
 
             var btnNew = SimUiHelper.CreateToolbarButton("+ New", primary: true);
-            btnNew.Click += (_, _) => TabControl.SelectedTab = FormTab;
+            btnNew.Click += (_, _) =>
+            {
+                ClearForm();
+                TabControl.SelectedTab = FormTab;
+            };
 
             Toolbar.Controls.Add(searchPanel);
             Toolbar.Controls.Add(btnNew);
 
             Grid = new DataGridView { Dock = DockStyle.Fill };
             SimUiHelper.StyleDataGrid(Grid);
+            Grid.CellClick += Grid_CellClick;
 
             var card = SimUiHelper.CreateTableCard();
             var cardBody = new Panel { Dock = DockStyle.Fill };
@@ -74,16 +84,16 @@ namespace FinalProject_G29.UI
                 e.Graphics.DrawRectangle(pen, 0, 0, FormContent.Width - 1, FormContent.Height - 1);
             };
 
-            var btnSave = new Button();
-            var btnDelete = new Button();
-            var btnReset = new Button();
-            SimUiHelper.StylePrimaryButton(btnSave, "💾 Save");
-            SimUiHelper.StyleDangerButton(btnDelete, "Delete");
-            SimUiHelper.StyleSecondaryButton(btnReset, "Reset");
+            BtnSave = new Button();
+            BtnDelete = new Button();
+            BtnReset = new Button();
+            SimUiHelper.StylePrimaryButton(BtnSave, "Save");
+            SimUiHelper.StyleDangerButton(BtnDelete, "Delete");
+            SimUiHelper.StyleSecondaryButton(BtnReset, "Reset");
 
             var formCard = SimUiHelper.CreateTableCard();
             var formWrapper = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12) };
-            formWrapper.Controls.Add(SimUiHelper.CreateFormActions(btnSave, btnDelete, btnReset));
+            formWrapper.Controls.Add(SimUiHelper.CreateFormActions(BtnSave, BtnDelete, BtnReset));
             formWrapper.Controls.Add(FormContent);
             formCard.Controls.Add(formWrapper);
 
@@ -92,6 +102,8 @@ namespace FinalProject_G29.UI
 
             contentArea.Controls.Add(TabControl);
             Controls.Add(shell);
+
+            Load += (_, _) => RefreshGrid();
         }
 
         protected ComboBox AddFilterCombo(params string[] items)
@@ -123,13 +135,6 @@ namespace FinalProject_G29.UI
             SimUiHelper.AddActionColumns(Grid, TabControl);
         }
 
-        protected void AddSampleRows(params string[][] rows)
-        {
-            foreach (var row in rows)
-                Grid.Rows.Add(row);
-            SimUiHelper.FillActionCells(Grid);
-        }
-
         protected TableLayoutPanel BuildFormGrid(int columns, int rows)
         {
             var table = new TableLayoutPanel
@@ -155,11 +160,87 @@ namespace FinalProject_G29.UI
             lbl.Dock = DockStyle.Top;
             input.Dock = DockStyle.Top;
             input.Margin = new Padding(0, 4, 0, 0);
-            wrap.Controls.Add(lbl);
             wrap.Controls.Add(input);
+            wrap.Controls.Add(lbl);
             table.Controls.Add(wrap, col, row);
             if (colSpan > 1)
                 table.SetColumnSpan(wrap, colSpan);
         }
+
+        protected void WireCrud(Action save, Action delete, Action reset)
+        {
+            BtnSave.Click += (_, _) => save();
+            BtnDelete.Click += (_, _) => delete();
+            BtnReset.Click += (_, _) => reset();
+        }
+
+        protected virtual void RefreshGrid() { }
+
+        protected virtual void ClearForm()
+        {
+            EditId = 0;
+        }
+
+        protected virtual void LoadRowToForm(int id) { }
+
+        protected virtual void ApplySearch() { }
+
+        protected void ShowMsg(string text, bool ok)
+        {
+            MessageBox.Show(text, ok ? "Done" : "Validation", MessageBoxButtons.OK,
+                ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+        }
+
+        protected bool ConfirmDelete()
+        {
+            return MessageBox.Show("Delete this record?", "Confirm", MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.Yes;
+        }
+
+        protected int GetRowId(int rowIndex)
+        {
+            if (rowIndex < 0 || rowIndex >= Grid.Rows.Count) return 0;
+            var cell = Grid.Rows[rowIndex].Cells[0].Value;
+            if (cell == null) return 0;
+            return int.TryParse(cell.ToString(), out int id) ? id : 0;
+        }
+
+        protected string GetRadioText(FlowLayoutPanel panel)
+        {
+            foreach (Control c in panel.Controls)
+                if (c is RadioButton rb && rb.Checked)
+                    return rb.Text;
+            return "";
+        }
+
+        protected void SetRadioText(FlowLayoutPanel panel, string text)
+        {
+            foreach (Control c in panel.Controls)
+                if (c is RadioButton rb)
+                    rb.Checked = rb.Text.Equals(text, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void Grid_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            string col = Grid.Columns[e.ColumnIndex].Name;
+            if (col == "colEdit")
+            {
+                int id = GetRowId(e.RowIndex);
+                if (id > 0)
+                {
+                    LoadRowToForm(id);
+                    TabControl.SelectedTab = FormTab;
+                }
+            }
+            else if (col == "colDelete")
+            {
+                int id = GetRowId(e.RowIndex);
+                if (id > 0 && ConfirmDelete())
+                    DeleteById(id);
+            }
+        }
+
+        protected virtual void DeleteById(int id) { }
     }
 }

@@ -1,41 +1,103 @@
-using System.Windows.Forms;
+using FinalProject_G29.BL;
+using FinalProject_G29.Models;
 
 namespace FinalProject_G29.UI
 {
     public class TechnicianUI : ModulePageForm
     {
+        private readonly TechnicianBL _bl = new();
+        private TextBox _txtName = null!;
+        private TextBox _txtPhone = null!;
+        private TextBox _txtEmail = null!;
+        private ComboBox _cmbCert = null!;
+
         public TechnicianUI() : base("Technicians", "Manage field technicians", "Technician List", "Add / Edit Technician")
         {
             SearchBox.PlaceholderText = "Search technicians...";
-            AddFilterCombo("All Specializations", "Installation", "Maintenance", "Inspection");
-            AddExportButton();
+            AddFilterCombo("All", "Junior", "Senior", "Lead", "Expert");
 
-            SetGridColumns("#", "Full Name", "Phone", "Email", "Certification", "Specialization", "Active Orders");
-            AddSampleRows(
-                new[] { "TEC-001", "Usman Ali", "0321-1111111", "usman@sims.com", "AEDB Certified", "Installation", "3" },
-                new[] { "TEC-002", "Hamid Shah", "0333-2222222", "hamid@sims.com", "PEC Licensed", "Maintenance", "1" }
-            );
+            SetGridColumns("ID", "Full Name", "Phone", "Email", "Level", "Specialization");
 
-            var table = BuildFormGrid(2, 6);
-            PlaceField(table, 0, 0, "Full Name", SimUiHelper.CreateTextBox("e.g. Usman Ali"), true, 2);
-            PlaceField(table, 0, 1, "Phone Number", SimUiHelper.CreateTextBox("0321-XXXXXXX"));
-            PlaceField(table, 1, 1, "Email Address", SimUiHelper.CreateTextBox("tech@sims.com"));
-            PlaceField(table, 0, 2, "Certification", SimUiHelper.CreateComboBox("-- Select --", "AEDB Certified", "PEC Licensed", "NEPRA Approved", "ISO Certified"));
-            PlaceField(table, 1, 2, "Certification Expiry", new DateTimePicker { Format = DateTimePickerFormat.Short, Dock = DockStyle.Top });
+            _txtName = SimUiHelper.CreateTextBox("");
+            _txtPhone = SimUiHelper.CreateTextBox("");
+            _txtEmail = SimUiHelper.CreateTextBox("");
+            _cmbCert = SimUiHelper.CreateComboBox("Junior", "Senior", "Lead", "Expert");
 
-            var specPanel = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Top, WrapContents = true, Width = 400 };
-            foreach (var s in new[] { "Panel Installation", "Inverter / Electrical", "Battery Systems", "Routine Maintenance", "Inspection & Audit" })
-                specPanel.Controls.Add(new CheckBox { Text = s, AutoSize = true, ForeColor = SimUiHelper.TextMuted, Checked = s == "Panel Installation" });
-            PlaceField(table, 0, 3, "Specialization", specPanel, colSpan: 2);
-
-            var availPanel = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Top, FlowDirection = FlowDirection.TopDown };
-            availPanel.Controls.Add(new RadioButton { Text = "Full-time", AutoSize = true, Checked = true });
-            availPanel.Controls.Add(new RadioButton { Text = "Part-time", AutoSize = true });
-            availPanel.Controls.Add(new RadioButton { Text = "On-call", AutoSize = true });
-            PlaceField(table, 0, 4, "Availability", availPanel);
-            PlaceField(table, 1, 4, "Notes / Bio", new TextBox { Multiline = true, Height = 80, Dock = DockStyle.Top, PlaceholderText = "Technician skills, experience notes..." });
-
+            var table = BuildFormGrid(2, 3);
+            PlaceField(table, 0, 0, "Full Name", _txtName, true, 2);
+            PlaceField(table, 0, 1, "Phone", _txtPhone, true);
+            PlaceField(table, 1, 1, "Email", _txtEmail);
+            PlaceField(table, 0, 2, "Certification Level", _cmbCert, true, 2);
             FormContent.Controls.Add(table);
+
+            WireCrud(SaveRecord, DeleteRecord, ClearForm);
         }
+
+        protected override void RefreshGrid()
+        {
+            Grid.Rows.Clear();
+            string q = SearchBox.Text.Trim().ToLower();
+            foreach (var t in _bl.GetAll())
+            {
+                if (q.Length > 0 && !t.FullName.ToLower().Contains(q) && !(t.Email ?? "").ToLower().Contains(q))
+                    continue;
+                Grid.Rows.Add(t.TechnicianId, t.FullName, t.Phone, t.Email ?? "", t.CertificationLevel, t.Specialization ?? "");
+            }
+            SimUiHelper.FillActionCells(Grid);
+        }
+
+        protected override void LoadRowToForm(int id)
+        {
+            var t = _bl.GetById(id);
+            if (t == null) return;
+            EditId = t.TechnicianId;
+            _txtName.Text = t.FullName;
+            _txtPhone.Text = t.Phone;
+            _txtEmail.Text = t.Email ?? "";
+            _cmbCert.Text = t.CertificationLevel;
+        }
+
+        private void SaveRecord()
+        {
+            var tech = new Technician
+            {
+                TechnicianId = EditId,
+                FullName = _txtName.Text.Trim(),
+                Phone = _txtPhone.Text.Trim(),
+                Email = string.IsNullOrWhiteSpace(_txtEmail.Text) ? null : _txtEmail.Text.Trim(),
+                CertificationLevel = _cmbCert.Text,
+                IsActive = true
+            };
+            var (ok, msg) = _bl.Save(tech);
+            ShowMsg(msg, ok);
+            if (ok) { EditId = tech.TechnicianId; RefreshGrid(); TabControl.SelectedTab = ListTab; }
+        }
+
+        private void DeleteRecord()
+        {
+            if (EditId <= 0) { ShowMsg("Select a technician first.", false); return; }
+            if (!ConfirmDelete()) return;
+            var (ok, msg) = _bl.Delete(EditId);
+            ShowMsg(msg, ok);
+            if (ok) { ClearForm(); RefreshGrid(); }
+        }
+
+        protected override void ClearForm()
+        {
+            base.ClearForm();
+            _txtName.Clear();
+            _txtPhone.Clear();
+            _txtEmail.Clear();
+            _cmbCert.SelectedIndex = 0;
+        }
+
+        protected override void DeleteById(int id)
+        {
+            var (ok, msg) = _bl.Delete(id);
+            ShowMsg(msg, ok);
+            if (ok) RefreshGrid();
+        }
+
+        protected override void ApplySearch() => RefreshGrid();
     }
 }
